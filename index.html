@@ -1,664 +1,873 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html>
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="description" content="Live chess broadcast with pgn4web">
-    <meta name='viewport' content='width=device-width, initial-scale=1, user-scalable=no'>
-    <link rel="shortcut icon" href="favicon.ico">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="description" content="Live chess broadcast with pgn4web" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, user-scalable=no"
+    />
+    <link rel="shortcut icon" href="favicon.ico" />
 
     <!-- Open Graph and Twitter tags - they control how URLs are displayed when shared -->
-    <meta property="og:title" content="Clint - chess live interface">
-    <meta property="og:description" content="Live broadcast of chess tournaments">
-    <meta property="og:image"
-          content="https://raw.githubusercontent.com/pnikic/clint/master/assets/images/logo.png">
-    <meta property="og:url" content="https://github.com/pnikic/clint/">
-    <meta name="twitter:card"
-          content="https://raw.githubusercontent.com/pnikic/clint/master/assets/images/logo.png">
+    <meta
+      property="og:title"
+      content="Gros Xake Taldea - Zuzenean - En Directo"
+    />
+    <meta
+      property="og:description"
+      content="Xake Txapelketen zuzeneko emanaldiak - Retransmisión en directo de torneos de ajedrez"
+    />
+    <meta property="og:image" content="../gxt-2025.png" />
+    <meta property="og:url" content="https://www.grosxake.com/directo/" />
+    <meta name="twitter:card" content="../gxt-2025.png" />
 
     <!-- =========================================================== -->
     <!--  Paths to styles -->
     <!-- =========================================================== -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-          integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
-          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+      integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
 
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"
-          integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65"
-          crossorigin="anonymous">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css"
+      integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65"
+      crossorigin="anonymous"
+    />
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/css/flag-icons.min.css">
-    <link rel="stylesheet" type="text/css" href="assets/style.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.2.3/css/flag-icons.min.css"
+    />
+    <link rel="stylesheet" type="text/css" href="assets/style.css" />
 
     <!-- =========================================================== -->
     <!--  Paths to scripts -->
     <!-- =========================================================== -->
     <!-- Optional Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
-            integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
-            crossorigin="anonymous"
-            defer>
-    </script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+      crossorigin="anonymous"
+      defer
+    ></script>
 
     <!-- ChessJS -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.2/chess.js" defer>
-    </script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.2/chess.js"
+      defer
+    ></script>
 
     <!-- Paths to pgn4web.js and clint *.js files. Note that config.js is given a random
          number to be reloaded each time (cache busting). This allows the operator to change
          the file anytime and ensure the newest version is always downloaded on the client side.
     -->
-    <script src="../pgn4web-3.06/pgn4web.js" defer>
-    </script>
-    <script src="assets/js/common.js" defer>
-    </script>
+    <script src="../pgn4web/pgn4web.js" defer></script>
+    <script src="assets/js/common.js" defer></script>
     <script type="text/javascript" defer>
-        document.write("<scr" + "ipt src='assets/js/config.js?" + Math.random() +
-            "' type='text/javascript' defer></scr" + "ipt>");
+      document.write(
+        '<scr' +
+          "ipt src='assets/js/config.js?" +
+          Math.random() +
+          "' type='text/javascript' defer></scr" +
+          'ipt>',
+      );
     </script>
-    <script src="assets/js/clock.js" defer>
-    </script>
-    <script src="assets/js/country-mapping.js" defer>
-    </script>
-    <script src="assets/js/setup.js" defer>
-    </script>
+    <script src="assets/js/clock.js" defer></script>
+    <script src="assets/js/country-mapping.js" defer></script>
+    <script src="assets/js/setup.js" defer></script>
 
     <!-- =========================================================== -->
     <!--  Title in address bar -->
     <!-- =========================================================== -->
-    <title>Clint</title>
+    <title>Gros Xake Taldea: Zuzenean - En directo</title>
 
     <!--  Paths to fonts. Font can be changed in assets/style.css on the line with elements: -->
     <!--  #GameText, #EngineVariationDiv { ... } -->
-    <link rel="stylesheet" type="text/css"
-          href="../pgn4web-3.06/fonts/pgn4web-font-ChessSansUsual.css">
-    <link rel="stylesheet" type="text/css"
-          href="../pgn4web-3.06/fonts/pgn4web-font-ChessSansMerida.css">
-    <link rel="stylesheet" type="text/css"
-          href="../pgn4web-3.06/fonts/pgn4web-font-ChessSansPiratf.css">
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="../pgn4web/fonts/pgn4web-font-ChessSansUsual.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="../pgn4web/fonts/pgn4web-font-ChessSansMerida.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="../pgn4web/fonts/pgn4web-font-ChessSansPiratf.css"
+    />
     <!--  Note that pgn4web includes more fonts. Check the pgn4web-x.yz/fonts directory -->
     <!-- =========================================================== -->
-</head>
+  </head>
 
-<body id="MainBody" class="min-vh-100" onresize="resizeCallback();" board-theme="brown">
+  <body
+    id="MainBody"
+    class="min-vh-100"
+    onresize="resizeCallback();"
+    board-theme="brown"
+  >
     <!-- =========================================================== -->
     <!--  Header & navigation bar -->
     <!-- =========================================================== -->
     <nav class="navbar">
-        <div class="container-fluid">
-            <!-- Update header according to webpage needs. Note that some styling properties for
+      <div class="container-fluid">
+        <!-- Update header according to webpage needs. Note that some styling properties for
                  `img`, `h3`, `button (navbar-toggler)` and `ul` are already defined in CSS.
                  If adding new textual elements, don't forget to add `translate-key` attributes. -->
-            <img src="assets/images/logo.png" alt="logo">
-            <h3>
-                <span translate-key="header-first-row"></span><br>
-                <span translate-key="header-second-row" class="fs-5"></span>
-            </h3>
+        <img src="../gxt-2025.png" alt="Gros Xake Taldea logo" />
+        <h3>
+          <span translate-key="header-first-row"></span><br />
+          <span translate-key="header-second-row" class="fs-5"></span>
+        </h3>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#NavbarContent" aria-controls="NavbarContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <ul id="NavbarContent" class="collapse navbar-collapse">
-                <li id="TranslateItem" class="dropdown">
-                    <a role="button" class="dropdown-toggle" data-bs-toggle="dropdown"
-                       aria-haspopup="true" aria-expanded="false">
-                        <i class="fas fa-language pe-2"></i>
-                        <span translate-key="select-language"></span>
-                    </a>
-                    <div class="dropdown-menu dropdown-menu-lg-end p-0"></div>
-                </li>
-            </ul>
-        </div>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#NavbarContent"
+          aria-controls="NavbarContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <ul id="NavbarContent" class="collapse navbar-collapse">
+          <li id="TranslateItem" class="dropdown">
+            <a
+              role="button"
+              class="dropdown-toggle"
+              data-bs-toggle="dropdown"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              <i class="fas fa-language pe-2"></i>
+              <span translate-key="select-language"></span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-lg-end p-0"></div>
+          </li>
+        </ul>
+      </div>
     </nav>
 
     <!-- =========================================================== -->
     <!--  Single board view -->
     <!-- =========================================================== -->
     <div id="SingleBoardView" class="flex-fill">
-        <div id="LeftPanel">
-            <div id="StreamDiv" style="display:none;" class="dropdown">
-                <div class="panelTitle" role="button" type="button" class="dropdown-toggle"
-                     data-bs-toggle="dropdown" data-bs-auto-close="outside"
-                     aria-haspopup="true" aria-expanded="false">
-                    <span translate-key="streams"></span>
-                    <i class="fa-solid fa-caret-down"></i>
-                </div>
-                <ul id="StreamList" class="dropdown-menu p-0"></ul>
-            </div>
-
-            <div id="VideoDivLeft" style="display:none;">
-                <iframe frameborder="0"
-                        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                </iframe>
-            </div>
-
-            <div id="ImageDivLeft" style="display:none;">
-            </div>
-
-            <div id="PgnSelectionDiv">
-                <div class="row">
-                    <div class="col-12">
-                        <select id="PgnFileSelect" onChange="changePGN(this.value)">
-                            <option value='-1' translate-key="pgn-file-selection"></option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-
-            <div id="PlayerSearchDiv">
-                <input id="SearchInput" type="text" onkeyup="applyGameSelectionFilters();"
-                       translate-key-placeholder="player-search-input">
-            </div>
-
-            <div id="GameSelectionDiv">
-            </div>
-
-            <div id="CustomItemLeft" style="display:none;">
-                <p>To use custom content on the left size, remove display:none style above.
-                   Use translation facilities in order to show this content in multiple languages.
-                </p>
-            </div>
+      <div id="LeftPanel">
+        <div id="StreamDiv" style="display: none" class="dropdown">
+          <div
+            class="panelTitle"
+            role="button"
+            type="button"
+            class="dropdown-toggle"
+            data-bs-toggle="dropdown"
+            data-bs-auto-close="outside"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            <span translate-key="streams"></span>
+            <i class="fa-solid fa-caret-down"></i>
+          </div>
+          <ul id="StreamList" class="dropdown-menu p-0"></ul>
         </div>
 
-        <div id="EvaluationBarContainer">
-            <div id="EvaluationBar" style="height:50%;"></div>
-            <tick style="height: 12.5%"></tick>
-            <tick style="height: 25%"></tick>
-            <tick style="height: 37.5%"></tick>
-            <tick class="zero"
-                  style="height: 50%"></tick>
-            <tick style="height: 62.5%"></tick>
-            <tick style="height: 75%"></tick>
-            <tick style="height: 87.5%"></tick>
-            <tick style="height: 100%"></tick>
+        <div id="VideoDivLeft" style="display: none">
+          <iframe
+            frameborder="0"
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          >
+          </iframe>
         </div>
 
-        <!-- =========================================================== -->
-        <!--  Information about first player -->
-        <!-- =========================================================== -->
-        <div id="TopPlayerItem">
-            <div id="ResultPlace1" class="result">
-                <div id="ResultBlack"></div>
+        <div id="ImageDivLeft" style="display: none"></div>
+
+        <div id="PgnSelectionDiv">
+          <div class="row">
+            <div class="col-12">
+              <select id="PgnFileSelect" onChange="changePGN(this.value)">
+                <option value="-1" translate-key="pgn-file-selection"></option>
+              </select>
             </div>
-            <span id="PlayerInfo1" class="text-start">
-                <span id="PlayerPlace1" class="playerName">
-                    <span id="GameBlack"
-                          onmouseenter="tooltipPlayerNameMouseEnter(event);"
-                          onmouseleave="tooltipPlayerNameMouseLeave(event);"
-                          onclick="tooltipPlayerNameClick(event);">
-                    </span>
-                    <span id="PlayerFlagBlack"></span>
-                </span>
-                <span id="RatingPlace1" class="rating">
-                    <span id="GameBlackRating"></span>
-                </span>
+          </div>
+        </div>
+
+        <div id="PlayerSearchDiv">
+          <input
+            id="SearchInput"
+            type="text"
+            onkeyup="applyGameSelectionFilters();"
+            translate-key-placeholder="player-search-input"
+          />
+        </div>
+
+        <div id="GameSelectionDiv"></div>
+
+        <div id="CustomItemLeft" style="display: none">
+          <p>
+            To use custom content on the left size, remove display:none style
+            above. Use translation facilities in order to show this content in
+            multiple languages.
+          </p>
+        </div>
+      </div>
+
+      <div id="EvaluationBarContainer">
+        <div id="EvaluationBar" style="height: 50%"></div>
+        <tick style="height: 12.5%"></tick>
+        <tick style="height: 25%"></tick>
+        <tick style="height: 37.5%"></tick>
+        <tick class="zero" style="height: 50%"></tick>
+        <tick style="height: 62.5%"></tick>
+        <tick style="height: 75%"></tick>
+        <tick style="height: 87.5%"></tick>
+        <tick style="height: 100%"></tick>
+      </div>
+
+      <!-- =========================================================== -->
+      <!--  Information about first player -->
+      <!-- =========================================================== -->
+      <div id="TopPlayerItem">
+        <div id="ResultPlace1" class="result">
+          <div id="ResultBlack"></div>
+        </div>
+        <span id="PlayerInfo1" class="text-start">
+          <span id="PlayerPlace1" class="playerName">
+            <span
+              id="GameBlack"
+              onmouseenter="tooltipPlayerNameMouseEnter(event);"
+              onmouseleave="tooltipPlayerNameMouseLeave(event);"
+              onclick="tooltipPlayerNameClick(event);"
+            >
             </span>
-            <div id="ClockPlace1" class="clock">
-                <div id="GameBlackClock"></div>
-            </div>
+            <span id="PlayerFlagBlack"></span>
+          </span>
+          <span id="RatingPlace1" class="rating">
+            <span id="GameBlackRating"></span>
+          </span>
+        </span>
+        <div id="ClockPlace1" class="clock">
+          <div id="GameBlackClock"></div>
         </div>
-        <!-- =========================================================== -->
-        <!--  Information about second player -->
-        <!-- =========================================================== -->
-        <div id="BotPlayerItem">
-            <div id="ResultPlace2" class="result">
-                <div id="ResultWhite"></div>
-            </div>
-            <span id="PlayerInfo2" class="text-start">
-                <span id="PlayerPlace2" class="playerName">
-                    <span id="GameWhite"
-                          onmouseenter="tooltipPlayerNameMouseEnter(event);"
-                          onmouseleave="tooltipPlayerNameMouseLeave(event);"
-                          onclick="tooltipPlayerNameClick(event);">
-                    </span>
-                    <span id="PlayerFlagWhite"></span>
-                </span>
-                <span id="RatingPlace2" class="rating">
-                    <span id="GameWhiteRating"></span>
-                </span>
+      </div>
+      <!-- =========================================================== -->
+      <!--  Information about second player -->
+      <!-- =========================================================== -->
+      <div id="BotPlayerItem">
+        <div id="ResultPlace2" class="result">
+          <div id="ResultWhite"></div>
+        </div>
+        <span id="PlayerInfo2" class="text-start">
+          <span id="PlayerPlace2" class="playerName">
+            <span
+              id="GameWhite"
+              onmouseenter="tooltipPlayerNameMouseEnter(event);"
+              onmouseleave="tooltipPlayerNameMouseLeave(event);"
+              onclick="tooltipPlayerNameClick(event);"
+            >
             </span>
-            <div id="ClockPlace2" class="clock">
-                <div id="GameWhiteClock"></div>
-            </div>
+            <span id="PlayerFlagWhite"></span>
+          </span>
+          <span id="RatingPlace2" class="rating">
+            <span id="GameWhiteRating"></span>
+          </span>
+        </span>
+        <div id="ClockPlace2" class="clock">
+          <div id="GameWhiteClock"></div>
         </div>
-        <div id="BoardItem">
-            <div id="GameBoard"></div>
-        </div>
+      </div>
+      <div id="BoardItem">
+        <div id="GameBoard"></div>
+      </div>
 
-        <div id="RightPanel">
-            <div id="VideoDivRight" style="display:none;">
-                <iframe frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                </iframe>
-            </div>
-
-            <div id="ImageDivRight" style="display:none;">
-            </div>
-
-            <!--  PGN text-->
-            <div id="GameTextDiv">
-                <div id="EngineEvalDiv">
-                    <div onclick="toggleEngine();">
-                        <i id="EngineToggleIcon" class="fas fa-toggle-off"></i>
-                    </div>
-                    <span id="Score"></span>
-                    <div id="EngineInfo">
-                        <span translate-key="engine-name"></span>
-                        <br>
-                        <span id="EngineNote" translate-key="engine-note"></span>
-                        <span id="DepthLabel" translate-key="engine-depth"
-                              style="display: none;"></span>
-                        <span id="DepthValue"></span>
-                    </div>
-                    <i id="EngineSettingsIcon" class="fas fa-cog"
-                       onclick="toggleEngineSettings();"></i>
-                </div>
-                <div id="EngineSettings" style="display: none;">
-                    <span translate-key="engine-num-lines"></span>
-                    <input id="NumberOfEngineVariationsInput"
-                           type="range" min="1" max="3" step="1" value="1"
-                           onchange="setNumberOfEngineVariations(this.value)">
-                    <span id="NumberOfEngineVariationsText">1/3</span>
-                </div>
-                <div id="EngineVariationDiv" class="text-center">
-                </div>
-                <div id="GameText" class="text-start lineFormNotation"></div>
-            </div>
-
-            <div id="ControlsItem" class="row">
-                <div class="col ps-0 pe-1">
-                    <button type="button" class="col-12 btn btn-custom"
-                            onclick="GoToMove(StartPlyVar[0], 0);">
-                        <i class="fas fa-backward-fast" aria-hidden="true"></i>
-                    </button>
-                </div>
-                <div class="col px-1">
-                    <button type="button" class="col-12 btn btn-custom"
-                            onclick="GoToMove(CurrentPly - 1);">
-                        <i class="fas fa-backward-step" aria-hidden="true"></i>
-                    </button>
-                </div>
-                <div class="col px-1">
-                    <button type="button" class="col-12 btn btn-custom"
-                            onclick="GoToMove(CurrentPly + 1);">
-                        <i class="fas fa-forward-step" aria-hidden="true"></i>
-                    </button>
-                </div>
-                <div class="col ps-1 pe-0">
-                    <button type="button" class="col-12 btn btn-custom"
-                            onclick="GoToMove(StartPlyVar[0] + PlyNumberVar[0], 0);">
-                        <i class="fas fa-forward-fast" aria-hidden="true"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div id="SettingsItem" class="row">
-                <div class="col ps-0 pe-1">
-                    <button type="button" id="DownloadModalBtn" class="btn btn-custom"
-                            data-bs-toggle="modal"
-                            data-bs-target="#DownloadModal" onclick="modalOpen();">
-                        <i class="fas fa-download"></i>
-                    </button>
-                </div>
-                <div class="col pe-0 ps-1 dropup">
-                    <button type="button" class="btn btn-custom w-100 dropdown-toggle"
-                            data-bs-toggle="dropdown"
-                            aria-haspopup="true" aria-expanded="false">
-                        <i class="fas fa-cog"></i>
-                    </button>
-                    <div class="dropdown-menu dropdown-menu-end text-end p-0">
-                        <a class="dropdown-item" onclick="toggleView(1);">
-                            <span translate-key="multiple-boards"></span>
-                            <i class="fas fa-th ps-2"></i>
-                        </a>
-                        <a class="dropdown-item" onclick="toggleTheme();">
-                            <span translate-key="color-scheme"></span>
-                            <i class="fas fa-adjust ps-2"></i>
-                        </a>
-                        <a class="dropdown-item" onclick="toggleSelectBoardColors(event);">
-                            <i class="fas fa-angle-left pe-3"></i>
-                            <span translate-key="color-board"></span>
-                            <i class="fas fa-palette ps-2"></i>
-                        </a>
-                        <a class="dropdown-item" onclick="SetHighlight(!highlightOption);">
-                            <span translate-key="highlight-move"></span>
-                            <i class="fas fa-highlighter ps-2"></i>
-                        </a>
-                        <a class="dropdown-item" onclick="setInlineNotation(!inlineNotationOption);">
-                            <span translate-key="inline-notation"></span>
-                            <i class="fas fa-grip-lines ps-2"></i>
-                        </a>
-                        <a class="dropdown-item">
-                            <span translate-key="autoplay-speed"></span>
-                            <button type="button" class="btn btn-custom dropdownItemBtn ms-1"
-                                    onclick="SetAutoplayDelayAndStart(750);"
-                                    translate-key="autoplay-fast">
-                            </button>
-                            <button type="button" class="btn btn-custom dropdownItemBtn"
-                                    onclick="SetAutoplayDelayAndStart(4000);"
-                                    translate-key="autoplay-slow">
-                            </button>
-                        </a>
-                        <a class="dropdown-item" onclick="flipBoard();">
-                            <span translate-key="flip-board"></span>
-                            <i class="fas fa-arrows-rotate ps-2"></i>
-                        </a>
-
-                        <div class="board-colors-submenu"
-                             style="display: none;">
-                            <button class="btn btn-custom" board-theme="red"
-                                    onclick="onBoardColorSelect(event, this);">
-                                <span class="whiteSquare"></span><span class="blackSquare"></span>
-                            </button>
-                            <button class="btn btn-custom" board-theme="gray"
-                                    onclick="onBoardColorSelect(event, this);">
-                                <span class="whiteSquare"></span><span class="blackSquare"></span>
-                            </button>
-                            <br>
-                            <button class="btn btn-custom" board-theme="brown"
-                                    onclick="onBoardColorSelect(event, this);">
-                                <span class="whiteSquare"></span><span class="blackSquare"></span>
-                            </button>
-                            <button class="btn btn-custom" board-theme="green"
-                                    onclick="onBoardColorSelect(event, this);">
-                                <span class="whiteSquare"></span><span class="blackSquare"></span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div id="CustomItemRight" style="display:none;">
-                <p>To use custom content on the right size, remove display:none style above.
-                   Use translation facilities in order to show this content in multiple languages.
-                </p>
-            </div>
+      <div id="RightPanel">
+        <div id="VideoDivRight" style="display: none">
+          <iframe
+            frameborder="0"
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          >
+          </iframe>
         </div>
 
-        <div class="modal fade" id="DownloadModal" tabindex="-1" role="dialog"
-             aria-labelledby="DownloadModalLabel"
-             aria-hidden="true">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title mx-auto" id="DownloadModalLabel"
-                            translate-key="download-modal-title"></h5>
-                        <button type="button" class="btn-close mx-1" data-bs-dismiss="modal"
-                                aria-label="Close"
-                                onclick="hideSnackbarMessage();">
-                        </button>
-                    </div>
+        <div id="ImageDivRight" style="display: none"></div>
 
-                    <div class="modal-body">
-                        <div class="row align-items-center">
-                            <div class="col-10">
-                                <span translate-key="share-game"></span>
-                                <input id="ShareGameInput" type="text" class="w-100" readonly>
-                            </div>
-                            <div class="col-2">
-                                <button class="btn btn-custom"
-                                        onclick="copyInput('ShareGameInput'); snackbarMessage('snackbar-link-copy');">
-                                    <i class="fas fa-copy fa-lg"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="modal-footer">
-                        <div class="row align-items-center">
-                            <div class="col-10">
-                                <span translate-key="lichess-pgn-link"></span>
-                            </div>
-                            <div class="col-2">
-                                <a id="AnalyzeLichessLink" class="btn btn-custom" href="#"
-                                   target="_blank" rel="noopener noreferrer">
-                                    <i class="fas fa-chess-knight fa-lg"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="modal-footer">
-                        <div class="row align-items-center">
-                            <div class="col-10">
-                                <span translate-key="fen"></span>
-                                <input id="FenInput" type="text" class="w-100" readonly>
-                            </div>
-                            <div class="col-2">
-                                <button class="btn btn-custom"
-                                        onclick="copyInput('FenInput'); snackbarMessage('snackbar-fen-copy');">
-                                    <i class="fas fa-copy fa-lg"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="modal-footer">
-                        <div class="row w-100 mx-auto">
-                            <div class="col-12 mb-1">
-                                <div class="col-10">
-                                    <span translate-key="pgn"></span>
-                                </div>
-                            </div>
-                            <div class="col-12 mb-1">
-                                <div class="row align-items-center">
-                                    <div class="col-10">
-                                        <span translate-key="active-game"></span>
-                                        <br>
-                                        <span id="ClockTimes">
-                                            <input type="checkbox" checked
-                                                   onclick="onClockTimesCheckbox();">
-                                            <span translate-key="clock-times"></>
-                                            </span>
-
-                                            <textarea id="PgnInput" rows="6" class="w-100"
-                                                      readonly="readonly">
-                                            </textarea>
-                                    </div>
-                                    <div class="col-2">
-                                        <button class="btn btn-custom"
-                                                onclick="copyInput('PgnInput'); snackbarMessage('snackbar-pgn-copy');">
-                                            <i class="fas fa-copy fa-lg"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12 mb-1">
-                                <div class="row align-items-center">
-                                    <div class="col-10" translate-key="active-pgn">
-                                    </div>
-                                    <div class="col-2">
-                                        <a id="CurrentPgnDownloadLink"
-                                           class="btn btn-custom" href="#">
-                                            <i class="fas fa-download fa-lg"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12 mb-1">
-                                <div class="row align-items-center">
-                                    <div class="col-10" translate-key="all-pgns">
-                                    </div>
-                                    <div class="col-2">
-                                        <a id="AllPgnDownloadLink"
-                                           class="btn btn-custom" href="#">
-                                            <i class="fas fa-download fa-lg"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <!--  PGN text-->
+        <div id="GameTextDiv">
+          <div id="EngineEvalDiv">
+            <div onclick="toggleEngine();">
+              <i id="EngineToggleIcon" class="fas fa-toggle-off"></i>
             </div>
+            <span id="Score"></span>
+            <div id="EngineInfo">
+              <span translate-key="engine-name"></span>
+              <br />
+              <span id="EngineNote" translate-key="engine-note"></span>
+              <span
+                id="DepthLabel"
+                translate-key="engine-depth"
+                style="display: none"
+              ></span>
+              <span id="DepthValue"></span>
+            </div>
+            <i
+              id="EngineSettingsIcon"
+              class="fas fa-cog"
+              onclick="toggleEngineSettings();"
+            ></i>
+          </div>
+          <div id="EngineSettings" style="display: none">
+            <span translate-key="engine-num-lines"></span>
+            <input
+              id="NumberOfEngineVariationsInput"
+              type="range"
+              min="1"
+              max="3"
+              step="1"
+              value="1"
+              onchange="setNumberOfEngineVariations(this.value)"
+            />
+            <span id="NumberOfEngineVariationsText">1/3</span>
+          </div>
+          <div id="EngineVariationDiv" class="text-center"></div>
+          <div id="GameText" class="text-start lineFormNotation"></div>
         </div>
 
+        <div id="ControlsItem" class="row">
+          <div class="col ps-0 pe-1">
+            <button
+              type="button"
+              class="col-12 btn btn-custom"
+              onclick="GoToMove(StartPlyVar[0], 0);"
+            >
+              <i class="fas fa-backward-fast" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="col px-1">
+            <button
+              type="button"
+              class="col-12 btn btn-custom"
+              onclick="GoToMove(CurrentPly - 1);"
+            >
+              <i class="fas fa-backward-step" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="col px-1">
+            <button
+              type="button"
+              class="col-12 btn btn-custom"
+              onclick="GoToMove(CurrentPly + 1);"
+            >
+              <i class="fas fa-forward-step" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="col ps-1 pe-0">
+            <button
+              type="button"
+              class="col-12 btn btn-custom"
+              onclick="GoToMove(StartPlyVar[0] + PlyNumberVar[0], 0);"
+            >
+              <i class="fas fa-forward-fast" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="SettingsItem" class="row">
+          <div class="col ps-0 pe-1">
+            <button
+              type="button"
+              id="DownloadModalBtn"
+              class="btn btn-custom"
+              data-bs-toggle="modal"
+              data-bs-target="#DownloadModal"
+              onclick="modalOpen();"
+            >
+              <i class="fas fa-download"></i>
+            </button>
+          </div>
+          <div class="col pe-0 ps-1 dropup">
+            <button
+              type="button"
+              class="btn btn-custom w-100 dropdown-toggle"
+              data-bs-toggle="dropdown"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              <i class="fas fa-cog"></i>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end text-end p-0">
+              <a class="dropdown-item" onclick="toggleView(1);">
+                <span translate-key="multiple-boards"></span>
+                <i class="fas fa-th ps-2"></i>
+              </a>
+              <a class="dropdown-item" onclick="toggleTheme();">
+                <span translate-key="color-scheme"></span>
+                <i class="fas fa-adjust ps-2"></i>
+              </a>
+              <a
+                class="dropdown-item"
+                onclick="toggleSelectBoardColors(event);"
+              >
+                <i class="fas fa-angle-left pe-3"></i>
+                <span translate-key="color-board"></span>
+                <i class="fas fa-palette ps-2"></i>
+              </a>
+              <a
+                class="dropdown-item"
+                onclick="SetHighlight(!highlightOption);"
+              >
+                <span translate-key="highlight-move"></span>
+                <i class="fas fa-highlighter ps-2"></i>
+              </a>
+              <a
+                class="dropdown-item"
+                onclick="setInlineNotation(!inlineNotationOption);"
+              >
+                <span translate-key="inline-notation"></span>
+                <i class="fas fa-grip-lines ps-2"></i>
+              </a>
+              <a class="dropdown-item">
+                <span translate-key="autoplay-speed"></span>
+                <button
+                  type="button"
+                  class="btn btn-custom dropdownItemBtn ms-1"
+                  onclick="SetAutoplayDelayAndStart(750);"
+                  translate-key="autoplay-fast"
+                ></button>
+                <button
+                  type="button"
+                  class="btn btn-custom dropdownItemBtn"
+                  onclick="SetAutoplayDelayAndStart(4000);"
+                  translate-key="autoplay-slow"
+                ></button>
+              </a>
+              <a class="dropdown-item" onclick="flipBoard();">
+                <span translate-key="flip-board"></span>
+                <i class="fas fa-arrows-rotate ps-2"></i>
+              </a>
+
+              <div class="board-colors-submenu" style="display: none">
+                <button
+                  class="btn btn-custom"
+                  board-theme="red"
+                  onclick="onBoardColorSelect(event, this);"
+                >
+                  <span class="whiteSquare"></span
+                  ><span class="blackSquare"></span>
+                </button>
+                <button
+                  class="btn btn-custom"
+                  board-theme="gray"
+                  onclick="onBoardColorSelect(event, this);"
+                >
+                  <span class="whiteSquare"></span
+                  ><span class="blackSquare"></span>
+                </button>
+                <br />
+                <button
+                  class="btn btn-custom"
+                  board-theme="brown"
+                  onclick="onBoardColorSelect(event, this);"
+                >
+                  <span class="whiteSquare"></span
+                  ><span class="blackSquare"></span>
+                </button>
+                <button
+                  class="btn btn-custom"
+                  board-theme="green"
+                  onclick="onBoardColorSelect(event, this);"
+                >
+                  <span class="whiteSquare"></span
+                  ><span class="blackSquare"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="CustomItemRight" style="display: none">
+          <p>
+            To use custom content on the right size, remove display:none style
+            above. Use translation facilities in order to show this content in
+            multiple languages.
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="modal fade"
+        id="DownloadModal"
+        tabindex="-1"
+        role="dialog"
+        aria-labelledby="DownloadModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5
+                class="modal-title mx-auto"
+                id="DownloadModalLabel"
+                translate-key="download-modal-title"
+              ></h5>
+              <button
+                type="button"
+                class="btn-close mx-1"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+                onclick="hideSnackbarMessage();"
+              ></button>
+            </div>
+
+            <div class="modal-body">
+              <div class="row align-items-center">
+                <div class="col-10">
+                  <span translate-key="share-game"></span>
+                  <input
+                    id="ShareGameInput"
+                    type="text"
+                    class="w-100"
+                    readonly
+                  />
+                </div>
+                <div class="col-2">
+                  <button
+                    class="btn btn-custom"
+                    onclick="copyInput('ShareGameInput'); snackbarMessage('snackbar-link-copy');"
+                  >
+                    <i class="fas fa-copy fa-lg"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <div class="row align-items-center">
+                <div class="col-10">
+                  <span translate-key="lichess-pgn-link"></span>
+                </div>
+                <div class="col-2">
+                  <a
+                    id="AnalyzeLichessLink"
+                    class="btn btn-custom"
+                    href="#"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fas fa-chess-knight fa-lg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <div class="row align-items-center">
+                <div class="col-10">
+                  <span translate-key="fen"></span>
+                  <input id="FenInput" type="text" class="w-100" readonly />
+                </div>
+                <div class="col-2">
+                  <button
+                    class="btn btn-custom"
+                    onclick="copyInput('FenInput'); snackbarMessage('snackbar-fen-copy');"
+                  >
+                    <i class="fas fa-copy fa-lg"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <div class="row w-100 mx-auto">
+                <div class="col-12 mb-1">
+                  <div class="col-10">
+                    <span translate-key="pgn"></span>
+                  </div>
+                </div>
+                <div class="col-12 mb-1">
+                  <div class="row align-items-center">
+                    <div class="col-10">
+                      <span translate-key="active-game"></span>
+                      <br />
+                      <span id="ClockTimes">
+                        <input
+                          type="checkbox"
+                          checked
+                          name="onClockTimesCheckbox"
+                          onclick="onClockTimesCheckbox();"
+                        />
+                        <span translate-key="clock-times"></span>
+                      </span>
+
+                      <textarea
+                        id="PgnInput"
+                        rows="6"
+                        class="w-100"
+                        readonly="readonly"
+                      >
+                      </textarea>
+                    </div>
+                    <div class="col-2">
+                      <button
+                        class="btn btn-custom"
+                        onclick="copyInput('PgnInput'); snackbarMessage('snackbar-pgn-copy');"
+                      >
+                        <i class="fas fa-copy fa-lg"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 mb-1">
+                  <div class="row align-items-center">
+                    <div class="col-10" translate-key="active-pgn"></div>
+                    <div class="col-2">
+                      <a
+                        id="CurrentPgnDownloadLink"
+                        class="btn btn-custom"
+                        href="#"
+                      >
+                        <i class="fas fa-download fa-lg"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 mb-1">
+                  <div class="row align-items-center">
+                    <div class="col-10" translate-key="all-pgns"></div>
+                    <div class="col-2">
+                      <a
+                        id="AllPgnDownloadLink"
+                        class="btn btn-custom"
+                        href="#"
+                      >
+                        <i class="fas fa-download fa-lg"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- =========================================================== -->
     <!--  Multiple boards view -->
     <!-- =========================================================== -->
-    <div id="MultiBoardView" class="flex-fill" style="display: none;">
-        <div id="IframesContainer">
-        </div>
+    <div id="MultiBoardView" class="flex-fill" style="display: none">
+      <div id="IframesContainer"></div>
 
-        <!-- =========================================================== -->
-        <!--  Settings -->
-        <!-- =========================================================== -->
-        <div id="MultiboardSettingsItem" class="row m-0">
-            <div class="col-12 col-lg-5 mb-2 mb-lg-0 ps-lg-0 pe-lg-1">
-                <select id="MultiboardFileSelect"
-                    onChange="changeFramesPGN(this.value)">
-                    <option value='-1' translate-key="pgn-file-selection"></option>
-                </select>
-            </div>
-            <div class="col-9 col-lg-5 ps-lg-1 pe-lg-1">
-                <button type="button" id="MultiboardModalBtn"
-                        class="btn btn-custom w-100" data-bs-toggle="modal"
-                        data-bs-target="#MultiboardModal">
-                    <span translate-key="games-selection"></span>
-                    <i class="fas fa-list-ul ps-2"></i>
+      <!-- =========================================================== -->
+      <!--  Settings -->
+      <!-- =========================================================== -->
+      <div id="MultiboardSettingsItem" class="row m-0">
+        <div class="col-12 col-lg-5 mb-2 mb-lg-0 ps-lg-0 pe-lg-1">
+          <select
+            id="MultiboardFileSelect"
+            onChange="changeFramesPGN(this.value)"
+          >
+            <option value="-1" translate-key="pgn-file-selection"></option>
+          </select>
+        </div>
+        <div class="col-9 col-lg-5 ps-lg-1 pe-lg-1">
+          <button
+            type="button"
+            id="MultiboardModalBtn"
+            class="btn btn-custom w-100"
+            data-bs-toggle="modal"
+            data-bs-target="#MultiboardModal"
+          >
+            <span translate-key="games-selection"></span>
+            <i class="fas fa-list-ul ps-2"></i>
+          </button>
+        </div>
+        <div class="col-3 col-lg-2 ps-lg-1 pe-lg-0">
+          <div class="dropup">
+            <button
+              type="button"
+              class="btn btn-custom w-100 dropdown-toggle"
+              data-bs-toggle="dropdown"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              <i class="fas fa-cog"></i>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end text-end p-0">
+              <a class="dropdown-item" onclick="toggleView(0);">
+                <span translate-key="single-board"></span>
+                <i class="fas fa-chess-board ps-2"></i>
+              </a>
+              <a class="dropdown-item" onclick="toggleTheme();">
+                <span translate-key="color-scheme"></span>
+                <i class="fas fa-adjust ps-2"></i>
+              </a>
+              <a
+                class="dropdown-item"
+                onclick="toggleSelectBoardColors(event);"
+              >
+                <i class="fas fa-angle-left pe-3"></i>
+                <span translate-key="color-board"></span>
+                <i class="fas fa-palette ps-2"></i>
+              </a>
+              <a class="dropdown-item" onclick="toggleMoveHighlight();">
+                <span translate-key="highlight-move"></span>
+                <i class="fas fa-highlighter ps-2"></i>
+              </a>
+              <a class="dropdown-item" onclick="toggleControlPanels();">
+                <span translate-key="navigation-bar"></span>
+                <i class="fas fa-window-minimize"></i>
+              </a>
+
+              <div class="board-colors-submenu" style="display: none">
+                <button
+                  class="btn btn-custom"
+                  board-theme="red"
+                  onclick="onBoardColorSelect(event, this);"
+                >
+                  <span class="whiteSquare"></span
+                  ><span class="blackSquare"></span>
                 </button>
+                <button
+                  class="btn btn-custom"
+                  board-theme="gray"
+                  onclick="onBoardColorSelect(event, this);"
+                >
+                  <span class="whiteSquare"></span
+                  ><span class="blackSquare"></span>
+                </button>
+                <br />
+                <button
+                  class="btn btn-custom"
+                  board-theme="brown"
+                  onclick="onBoardColorSelect(event, this);"
+                >
+                  <span class="whiteSquare"></span
+                  ><span class="blackSquare"></span>
+                </button>
+                <button
+                  class="btn btn-custom"
+                  board-theme="green"
+                  onclick="onBoardColorSelect(event, this);"
+                >
+                  <span class="whiteSquare"></span
+                  ><span class="blackSquare"></span>
+                </button>
+              </div>
             </div>
-            <div class="col-3 col-lg-2 ps-lg-1 pe-lg-0">
-                <div class="dropup">
-                    <button type="button"
-                            class="btn btn-custom w-100 dropdown-toggle"
-                            data-bs-toggle="dropdown"
-                            aria-haspopup="true" aria-expanded="false">
-                        <i class="fas fa-cog"></i>
-                    </button>
-                    <div class="dropdown-menu dropdown-menu-end text-end p-0">
-                        <a class="dropdown-item" onclick="toggleView(0);">
-                            <span translate-key="single-board"></span>
-                            <i class="fas fa-chess-board ps-2"></i>
-                        </a>
-                        <a class="dropdown-item" onclick="toggleTheme();">
-                            <span translate-key="color-scheme"></span>
-                            <i class="fas fa-adjust ps-2"></i>
-                        </a>
-                        <a class="dropdown-item" onclick="toggleSelectBoardColors(event);">
-                            <i class="fas fa-angle-left pe-3"></i>
-                            <span translate-key="color-board"></span>
-                            <i class="fas fa-palette ps-2"></i>
-                        </a>
-                        <a class="dropdown-item" onclick="toggleMoveHighlight();">
-                            <span translate-key="highlight-move"></span>
-                            <i class="fas fa-highlighter ps-2"></i>
-                        </a>
-                        <a class="dropdown-item" onclick="toggleControlPanels();">
-                            <span translate-key="navigation-bar"></span>
-                            <i class="fas fa-window-minimize"></i>
-                        </a>
-
-                        <div class="board-colors-submenu"
-                             style="display: none;">
-                            <button class="btn btn-custom" board-theme="red"
-                                    onclick="onBoardColorSelect(event, this);">
-                                <span class="whiteSquare"></span><span class="blackSquare"></span>
-                            </button>
-                            <button class="btn btn-custom" board-theme="gray"
-                                    onclick="onBoardColorSelect(event, this);">
-                                <span class="whiteSquare"></span><span class="blackSquare"></span>
-                            </button>
-                            <br>
-                            <button class="btn btn-custom" board-theme="brown"
-                                    onclick="onBoardColorSelect(event, this);">
-                                <span class="whiteSquare"></span><span class="blackSquare"></span>
-                            </button>
-                            <button class="btn btn-custom" board-theme="green"
-                                    onclick="onBoardColorSelect(event, this);">
-                                <span class="whiteSquare"></span><span class="blackSquare"></span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
+      </div>
 
-        <!-- =========================================================== -->
-        <!--  Multiboard Modal -->
-        <!-- =========================================================== -->
-        <div class="modal fade" id="MultiboardModal" tabindex="-1" role="dialog"
-             aria-labelledby="MultiboardModalLabel"
-            aria-hidden="true">
-            <div class="modal-dialog modal-lg" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title" id="MultiboardModalLabel">
-                            <span translate-key="games-selection"></span>
-                        </h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                aria-label="Close">
-                        </button>
-                    </div>
-                    <div class="mx-3 mt-2">
-                        <div class="row">
-                            <div class="col-8"></div>
-                            <div class="col-2 p-0">
-                                <span class="small-wrap" translate-key="in-progress"></span>
-                            </div>
-                            <div class="col-2 p-0">
-                                <span class="small-wrap" translate-key="select-all"></span>
-                            </div>
-                        </div>
-                        <div class="row align-items-center">
-                            <div class="col-8">
-                                <input id="MultiboardSearchInput" type="text"
-                                       onkeyup="applyGameSelectionFilters();"
-                                       translate-key-placeholder="player-search-input"
-                                >
-                            </div>
-                            <div class="col-2">
-                                <input id="MultiboardOngoingCheckbox" class="position-static"
-                                       type="checkbox" value="0"
-                                       onclick="applyGameSelectionFilters();">
-                            </div>
-                            <div class="col-2">
-                                <input id="MultiboardSelectAllCheckbox" class="position-static"
-                                       type="checkbox"
-                                       value="0" onclick="gameSelectionModalSelectAllCheckbox(this);">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="modal-body pt-1" id="GamesSelectionContainer">
-                    </div>
-                    <div class="modal-footer">
-                        <div class="row w-100">
-                            <h5 class="col-8 m-0 align-self-center">
-                                <span translate-key="selected"></span>
-                                <b id="CountSelected"></b>
-                                <span> / </span>
-                                <b id="MaxSelected"></b>
-                                <span translate-key="games"></span>
-                            </h5>
-                            <div class="col-4">
-                                <button type="button" id="MultiboardSaveBtn"
-                                        class="btn btn-custom m-0"
-                                        data-bs-dismiss="modal" aria-label="Save"
-                                        onclick="onGameSelectionModalSave();">
-                                    <span translate-key="save"></span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+      <!-- =========================================================== -->
+      <!--  Multiboard Modal -->
+      <!-- =========================================================== -->
+      <div
+        class="modal fade"
+        id="MultiboardModal"
+        tabindex="-1"
+        role="dialog"
+        aria-labelledby="MultiboardModalLabel"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-lg" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="MultiboardModalLabel">
+                <span translate-key="games-selection"></span>
+              </h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
             </div>
+            <div class="mx-3 mt-2">
+              <div class="row">
+                <div class="col-8"></div>
+                <div class="col-2 p-0">
+                  <span class="small-wrap" translate-key="in-progress"></span>
+                </div>
+                <div class="col-2 p-0">
+                  <span class="small-wrap" translate-key="select-all"></span>
+                </div>
+              </div>
+              <div class="row align-items-center">
+                <div class="col-8">
+                  <input
+                    id="MultiboardSearchInput"
+                    type="text"
+                    onkeyup="applyGameSelectionFilters();"
+                    translate-key-placeholder="player-search-input"
+                  />
+                </div>
+                <div class="col-2">
+                  <input
+                    id="MultiboardOngoingCheckbox"
+                    class="position-static"
+                    type="checkbox"
+                    value="0"
+                    onclick="applyGameSelectionFilters();"
+                  />
+                </div>
+                <div class="col-2">
+                  <input
+                    id="MultiboardSelectAllCheckbox"
+                    class="position-static"
+                    type="checkbox"
+                    value="0"
+                    onclick="gameSelectionModalSelectAllCheckbox(this);"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="modal-body pt-1" id="GamesSelectionContainer"></div>
+            <div class="modal-footer">
+              <div class="row w-100">
+                <h5 class="col-8 m-0 align-self-center">
+                  <span translate-key="selected"></span>
+                  <b id="CountSelected"></b>
+                  <span> / </span>
+                  <b id="MaxSelected"></b>
+                  <span translate-key="games"></span>
+                </h5>
+                <div class="col-4">
+                  <button
+                    type="button"
+                    id="MultiboardSaveBtn"
+                    class="btn btn-custom m-0"
+                    data-bs-dismiss="modal"
+                    aria-label="Save"
+                    onclick="onGameSelectionModalSave();"
+                  >
+                    <span translate-key="save"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </div>
 
     <div id="Snackbar"></div>
     <div id="GameSideToMove"></div>
     <div id="GameResult"></div>
-    <div id="PlayerTooltip" style="display: none;"
-         onmouseenter="tooltipBodyMouseEnter(event);"
-         onmouseleave="tooltipBodyMouseLeave(event);">
-    </div>
-</body>
+    <div
+      id="PlayerTooltip"
+      style="display: none"
+      onmouseenter="tooltipBodyMouseEnter(event);"
+      onmouseleave="tooltipBodyMouseLeave(event);"
+    ></div>
+  </body>
 </html>
